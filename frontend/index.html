@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Internshala Assignment UI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Internshala Assignment</h1>
+        <p>Simple UI to test Auth + Tasks APIs</p>
+      </header>
+
+      <section class="card">
+        <h2>API Settings</h2>
+        <label>
+          API Base URL
+          <input
+            id="apiBase"
+            type="text"
+            value="http://localhost:3001/api/v1"
+          />
+        </label>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h2>Register</h2>
+          <label>Name <input id="regName" type="text" /></label>
+          <label>Email <input id="regEmail" type="email" /></label>
+          <label>Password <input id="regPassword" type="password" /></label>
+          <label
+            >Role (user/admin)
+            <input id="regRole" type="text" placeholder="user"
+          /></label>
+          <label
+            >Admin Key (optional) <input id="regAdminKey" type="password"
+          /></label>
+          <button id="registerBtn">Register</button>
+        </div>
+        <div class="card">
+          <h2>Login</h2>
+          <label>Email <input id="loginEmail" type="email" /></label>
+          <label>Password <input id="loginPassword" type="password" /></label>
+          <button id="loginBtn">Login</button>
+          <div class="token-box">
+            <span>Token:</span>
+            <textarea id="token" readonly></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Dashboard</h2>
+        <button id="meBtn">Get /me</button>
+        <pre id="meOutput"></pre>
+      </section>
+
+      <section class="card">
+        <h2>Create Task</h2>
+        <label>Title <input id="taskTitle" type="text" /></label>
+        <label>Description <input id="taskDescription" type="text" /></label>
+        <label
+          >Status
+          <select id="taskStatus">
+            <option value="todo">todo</option>
+            <option value="in-progress">in-progress</option>
+            <option value="done">done</option>
+          </select>
+        </label>
+        <button id="createTaskBtn">Create</button>
+      </section>
+
+      <section class="card">
+        <h2>Tasks</h2>
+        <button id="loadTasksBtn">Load Tasks</button>
+        <div id="tasks"></div>
+      </section>
+
+      <section class="card messages">
+        <h2>Messages</h2>
+        <pre id="messages"></pre>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
